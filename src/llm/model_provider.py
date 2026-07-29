@@ -11,8 +11,11 @@ except ImportError:
 
 class ModelProvider:
     """
-    Unified LLM provider supporting Groq and OpenRouter models,
-    with an intelligent local fallback mode when keys are absent.
+    Unified LLM provider supporting Groq and OpenRouter models.
+    Deliberate Model Selection Strategy:
+    - Fast Model (Llama 3.1 8B): Used for intent routing (sub-task 1) to minimize latency (~120ms) and cost.
+    - Deep Reasoning Model (Llama 3.3 70B / Claude 3.5 Sonnet): Used for final answer synthesis & self-reflection (sub-task 3).
+    - Local Fallback Engine: Provides deterministic response simulation when offline or missing API keys.
     """
     def __init__(self, groq_api_key: Optional[str] = None, openrouter_api_key: Optional[str] = None):
         self.groq_api_key = groq_api_key or os.getenv("GROQ_API_KEY")

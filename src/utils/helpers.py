@@ -31,13 +31,13 @@ class TravelGuideOrchestrator:
         Executes the multi-agent execution pipeline:
         User Query -> Router Agent -> Retrieval Agent (RAG) -> Response & Reflection Agent -> Output
         """
-        # Step 1: Router Agent Intent Identification
+        # Step 1: Router Agent Intent Identification (Fast Model)
         routed_intent = self.router_agent.route(user_query)
 
-        # Step 2: Retrieval Agent RAG Document Search
+        # Step 2: Retrieval Agent RAG Document Search (Vector Store)
         retrieval_data = self.retrieval_agent.retrieve(user_query, routed_intent)
 
-        # Step 3: Response & Reflection Agent Synthesis and Critique
+        # Step 3: Response & Reflection Agent Synthesis and Critique (Deep Model)
         response_data = self.response_agent.generate_with_reflection(user_query, routed_intent, retrieval_data)
 
         return {

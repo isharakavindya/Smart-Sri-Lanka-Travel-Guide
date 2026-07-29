@@ -148,10 +148,12 @@ Access app in browser at `http://localhost:8501`.
 1. Push your repository to GitHub.
 2. Log into [Streamlit Community Cloud](https://share.streamlit.io).
 3. Connect repository and set main file path to `app.py`.
-4. In Advanced Settings -> **Secrets**, add:
+4. In Advanced Settings -> **Secrets**, securely add your API keys (never commit keys to git):
    ```toml
    GROQ_API_KEY = "gsk_your_groq_key_here"
+   OPENROUTER_API_KEY = "sk-or-v1-your_openrouter_key_here"
    ```
+5. Click **Deploy** to launch live application.
 
 ---
 

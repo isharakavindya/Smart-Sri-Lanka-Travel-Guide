@@ -16,7 +16,7 @@ Sigiriya, also known as Lion Rock (Sinhala: සීගිරිය), is an ancien
 - **Entrance Fee**: Approximately $30 USD (LKR 9,000–10,000 for foreign adults); LKR 50 for Sri Lankan citizens; SAARC country discounts apply with passport.
 - **Duration**: 2.5 to 3.5 hours for climbing, exploring the summit, and walking through the gardens.
 - **Difficulty**: Moderate. Involves climbing approximately 1,200 metal and stone steps.
-- **Dress Code & Etiquette**: Wear comfortable walking shoes and light breathable clothing. Sunscreen, hats, and plenty of drinking water are essential. Drone photography is strictly prohibited without special military clearance.
+- **Dress Code & Etiquette**: Wear comfortable walking shoes and light breathable clothing. Sunscreen, hats, and plenty of drinking water are essential. Drone photography is strictly prohibited without special military clearance. Observe quiet zones near hornet nesting areas along the rock face.
 
 ## Nearby Accommodations & Dining
 - **Hotels**: Heritance Kandalama (eco-luxury), Water Garden Sigiriya, Hotel Sigiriya, Aliya Resort & Spa.

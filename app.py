@@ -268,3 +268,6 @@ if ask_btn and user_query:
         st.markdown("#### 📖 Referenced Knowledge Base Sources")
         sources_html = "".join([f'<span class="source-pill">📄 {s["title"]}</span>' for s in retrieval_data.get("sources", [])])
         st.markdown(sources_html, unsafe_allow_html=True)
+        
+        st.markdown("---")
+        st.caption("🎓 **Horizon Campus — Faculty of Information Technology** | IT41043 Intelligent Systems (Agentic AI) Submission")

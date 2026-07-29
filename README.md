@@ -157,6 +157,12 @@ Access app in browser at `http://localhost:8501`.
 
 ---
 
+## 🛠️ Troubleshooting & Frequently Asked Questions
+
+- **Missing API Keys**: If `GROQ_API_KEY` is not provided in `.env` or sidebar, the application automatically runs on a local smart fallback engine.
+- **ModuleNotFoundError: sklearn**: The system includes a zero-dependency pure Python TF-IDF engine so it runs seamlessly even if `scikit-learn` is not installed.
+- **Streamlit Cloud Secrets**: Enter API keys in TOML format under `App -> Settings -> Secrets` without quotes escaping issues.
+
 ## 🛠️ Known Limitations & Future Work
 
 - **Offline Map Integration**: Currently uses text-based directions; future versions could embed interactive Leaflet maps.

@@ -20,7 +20,8 @@ def main():
         "What are the top beaches in Sri Lanka?",
         "How can I travel from Kandy to Nuwara Eliya?",
         "What foods should I try in Jaffna?",
-        "Places to visit in one day in Galle"
+        "Places to visit in one day in Galle",
+        "What is the entrance fee and best climbing time for Sigiriya Lion Rock?"
     ]
 
     print("\n--- Running System Pipeline Verification ---")

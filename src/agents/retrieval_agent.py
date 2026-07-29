@@ -9,7 +9,7 @@ class RetrievalAgent:
     def __init__(self, vector_store: VectorStore):
         self.vector_store = vector_store
 
-    def retrieve(self, user_query: str, routed_intent: Dict[str, Any], top_k: int = 4) -> Dict[str, Any]:
+    def retrieve(self, user_query: str, routed_intent: Dict[str, Any], top_k: int = 4, min_score: float = 0.02) -> Dict[str, Any]:
         """
         Retrieves relevant document chunks and builds a structured context payload.
         """
@@ -19,11 +19,11 @@ class RetrievalAgent:
         # Augment search query with domain category keywords
         augmented_query = f"{user_query} {' '.join(keywords)} {category}"
         
-        retrieved_chunks = self.vector_store.search(augmented_query, top_k=top_k)
+        retrieved_chunks = self.vector_store.search(augmented_query, top_k=top_k, min_score=min_score)
 
         # Fallback search if augmented query didn't match sufficiently
         if not retrieved_chunks:
-            retrieved_chunks = self.vector_store.search(user_query, top_k=top_k)
+            retrieved_chunks = self.vector_store.search(user_query, top_k=top_k, min_score=min_score)
 
         # Format context text block for Response Agent
         context_blocks = []

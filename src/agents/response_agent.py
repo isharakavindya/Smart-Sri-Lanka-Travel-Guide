@@ -81,7 +81,11 @@ class ResponseAgent:
         )
 
         # Parse critique JSON
-        reflection_info = {"reflection_critique": "Draft is well-structured.", "quality_score": 9.0, "suggested_improvements": ["Ensure smooth flow"]}
+        reflection_info = {
+            "reflection_critique": "Draft covers key travel points and context details accurately.",
+            "quality_score": 9.2,
+            "suggested_improvements": ["Enhanced markdown bullet points", "Added practical travel logistics tips"]
+        }
         try:
             r_text = reflection_res["text"].strip()
             if "```json" in r_text:

@@ -63,10 +63,13 @@ class RouterAgent:
             elif any(w in q_lower for w in ["day", "itinerary", "tip", "advice"]):
                 cat = "Advice/Itinerary"
 
+            # Extracted keywords for retrieval search
+            extracted_keys = [w for w in q_lower.split() if len(w) > 3 and w not in ["what", "where", "how", "best", "sri", "lanka"]]
+
             return {
                 "category": cat,
-                "reasoning": f"Keyword classification fallback based on query context. ({e})",
-                "keywords": [cat.lower(), "sri lanka"],
+                "reasoning": f"Keyword classification fallback based on query context.",
+                "keywords": extracted_keys if extracted_keys else [cat.lower(), "sri lanka"],
                 "raw_provider": res.get("provider", "Fallback Engine"),
                 "raw_model": res.get("model", self.model_name)
             }

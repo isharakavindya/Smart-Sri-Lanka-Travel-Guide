@@ -68,7 +68,7 @@ class ModelProvider:
                         ],
                         "temperature": temperature
                     }
-                    res = requests.post("https://api.groq.com/openai/v1/chat/completions", json=payload, headers=headers, timeout=15)
+                    res = requests.post("https://api.groq.com/openai/v1/chat/completions", json=payload, headers=headers, timeout=25)
                     if res.status_code == 200:
                         data = res.json()
                         return {
@@ -77,6 +77,8 @@ class ModelProvider:
                             "model": model_name,
                             "status": "success"
                         }
+                    elif res.status_code == 429:
+                        print("Warning: Groq rate limit hit (429). Switching to fallback engine...")
             except Exception as e:
                 print(f"Groq API call failed: {e}. Falling back...")
 

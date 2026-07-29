@@ -18,14 +18,16 @@ class VectorStore:
     """
     def __init__(self, knowledge_base_dir: str):
         self.loader = DocumentLoader(knowledge_base_dir)
+        # Store configuration parameters
+        self.knowledge_base_dir = knowledge_base_dir
         self.chunks: List[Dict[str, Any]] = []
         self.is_indexed = False
         
-        # Scikit-learn objects
+        # Scikit-learn TF-IDF engine objects
         self.vectorizer = None
         self.tfidf_matrix = None
         
-        # Pure Python fallback objects
+        # Pure Python fallback TF-IDF objects for zero-dependency portability
         self.vocab: Dict[str, int] = {}
         self.idf: Dict[str, float] = {}
         self.chunk_vectors: List[Dict[int, float]] = []

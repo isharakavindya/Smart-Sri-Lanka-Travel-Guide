@@ -30,8 +30,8 @@ class DocumentLoader:
             title_match = re.search(r"^#\s+(.+)$", content, re.MULTILINE)
             doc_title = title_match.group(1) if title_match else filename.replace(".md", "").replace("_", " ").title()
 
-            # Split into sections or paragraph chunks
-            paragraphs = content.split("\n\n")
+            # Split into sections or paragraph chunks using normalized newlines
+            paragraphs = re.split(r"\n\s*\n", content)
             current_chunk = ""
             chunk_index = 0
 

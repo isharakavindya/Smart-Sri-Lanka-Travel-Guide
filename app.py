@@ -53,6 +53,11 @@ st.markdown("""
         margin-right: 0.5rem;
         margin-top: 0.4rem;
         border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .pattern-badge:hover {
+        transform: translateY(-2px);
+        background: rgba(255, 255, 255, 0.3);
     }
     
     /* Step Cards */
